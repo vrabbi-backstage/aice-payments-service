@@ -13,7 +13,7 @@ description: Use when writing or changing code or Terraform for a ShopFlow servi
 - Keep cold start small: no top-level network calls; create AWS SDK v3 clients once at module scope.
 
 ## Infrastructure
-- Terraform in `infra/terraform/`, using the shared module `modules/lambda-http-service` from `vrabbi/aice-setup`.
+- Terraform in `infra/terraform/`, using the shared module `modules/lambda-http-service` from `vrabbi-backstage/aice-setup`.
 - Every resource gets the platform tags via `default_tags` (see the `aws-tagging-policy` rule). These tags are how Backstage links the Lambda function to this component.
 - Runtime `nodejs22.x`, architecture `arm64`, memory 256 MB, timeout 10s unless there is a measured reason.
 - Least-privilege IAM: one role per function, no `*` actions.

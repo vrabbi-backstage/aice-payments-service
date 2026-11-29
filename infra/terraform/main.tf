@@ -22,13 +22,13 @@ provider "aws" {
       system       = "shopflow"
       dependencyOf = "component:default/payments-service"
       managed-by   = "terraform"
-      repo         = "github.com/vrabbi/aice-payments-service"
+      repo         = "github.com/vrabbi-backstage/aice-payments-service"
     }
   }
 }
 
 module "service" {
-  source = "git::https://github.com/vrabbi/aice-setup.git//terraform/modules/lambda-http-service?ref=main"
+  source = "git::https://github.com/vrabbi-backstage/aice-setup.git//terraform/modules/lambda-http-service?ref=main"
 
   name           = "payments-service"
   description    = "Charges and refunds customer payments; emails receipts through notifications."

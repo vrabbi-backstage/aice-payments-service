@@ -9,7 +9,7 @@ Every AWS resource created by Terraform must carry these tags (set them once wit
 | `system` | Backstage system, e.g. `shopflow` | groups the resource with its system |
 | `dependencyOf` | `component:default/<component-name>` | creates the component -> resource edge in the catalog graph |
 | `managed-by` | `terraform` | provenance |
-| `repo` | `github.com/vrabbi/<repo>` | provenance |
+| `repo` | `github.com/vrabbi-backstage/<repo>` | provenance |
 
 Example:
 
@@ -22,7 +22,7 @@ provider "aws" {
       system       = "shopflow"
       dependencyOf = "component:default/payments-service"
       managed-by   = "terraform"
-      repo         = "github.com/vrabbi/aice-payments-service"
+      repo         = "github.com/vrabbi-backstage/aice-payments-service"
     }
   }
 }

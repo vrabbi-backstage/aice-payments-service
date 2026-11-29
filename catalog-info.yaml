@@ -5,13 +5,13 @@ metadata:
   title: Payments Service
   description: Charges and refunds customer payments; emails payment receipts through notifications
   annotations:
-    github.com/project-slug: vrabbi/aice-payments-service
+    github.com/project-slug: vrabbi-backstage/aice-payments-service
     aice.io/runtime: aws-lambda
     aice.io/capabilities: charge card, capture payment, refund, payment status
     aws.amazon.com/lambda-function-name: payments-service
   tags: [typescript, aws-lambda, pci]
   links:
-    - url: https://github.com/vrabbi/aice-payments-service
+    - url: https://github.com/vrabbi-backstage/aice-payments-service
       title: Repository
 spec:
   type: service

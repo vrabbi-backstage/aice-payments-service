@@ -48,7 +48,7 @@
     "airesource:default/aws-tagging-policy": {
       "name": "aws-tagging-policy",
       "type": "rule",
-      "version": "fe29d13cb40a",
+      "version": "979eb513a86f",
       "installPath": ".claude/rules/aws-tagging-policy",
       "matchedOn": [
         "aws",
@@ -86,7 +86,7 @@
     "airesource:default/aws-lambda-node": {
       "name": "aws-lambda-node",
       "type": "skill",
-      "version": "23a62330570f",
+      "version": "6decd812afc9",
       "installPath": ".claude/skills/aws-lambda-node",
       "matchedOn": [
         "aws-lambda"
@@ -120,7 +120,7 @@
       ]
     }
   },
-  "syncedAt": "2026-11-29T08:06:20.144Z",
+  "syncedAt": "2026-11-29T09:26:53.093Z",
   "facts": [
     "aws",
     "aws-lambda",
