@@ -1,0 +1,38 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-service
+  title: Payments Service
+  description: Charges and refunds customer payments; emails payment receipts through notifications
+  annotations:
+    github.com/project-slug: vrabbi/aice-payments-service
+    aice.io/runtime: aws-lambda
+    aice.io/capabilities: charge card, capture payment, refund, payment status
+    aws.amazon.com/lambda-function-name: payments-service
+  tags: [typescript, aws-lambda, pci]
+  links:
+    - url: https://github.com/vrabbi/aice-payments-service
+      title: Repository
+spec:
+  type: service
+  lifecycle: production
+  owner: team-payments
+  system: shopflow
+  providesApis: [payments-api]
+  consumesApis: [notifications-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: payments-api
+  title: Payments API
+  description: Charge and refund customer payments for orders.
+  annotations:
+    aice.io/base-url-env: PAYMENTS_API_URL
+spec:
+  type: openapi
+  lifecycle: production
+  owner: team-payments
+  system: shopflow
+  definition:
+    $text: ./openapi.yaml

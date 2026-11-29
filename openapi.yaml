@@ -1,0 +1,79 @@
+openapi: 3.1.0
+info:
+  title: Payments API
+  version: 1.0.0
+  description: Charge and refund customer payments for orders.
+  x-backstage-api: payments-api
+  x-base-url-env: PAYMENTS_API_URL
+servers:
+  - url: https://payments.api.shopflow.example
+paths:
+  /payments:
+    post:
+      operationId: createPayment
+      summary: Charge a customer for an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePaymentRequest' }
+      responses:
+        '201':
+          description: Payment captured
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+        '402': { description: Payment declined }
+  /payments/{paymentId}:
+    get:
+      operationId: getPayment
+      summary: Get a payment
+      parameters:
+        - { in: path, name: paymentId, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Payment
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+        '404': { description: Not found }
+  /payments/{paymentId}/refunds:
+    post:
+      operationId: refundPayment
+      summary: Refund all or part of a payment
+      parameters:
+        - { in: path, name: paymentId, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount: { type: number }
+      responses:
+        '201':
+          description: Refund issued
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+components:
+  schemas:
+    CreatePaymentRequest:
+      type: object
+      required: [orderId, amount, currency]
+      properties:
+        orderId: { type: string }
+        amount: { type: number, minimum: 0 }
+        currency: { type: string }
+        method: { type: string, enum: [card-on-file, wallet] }
+        receiptEmail: { type: string, format: email }
+    Payment:
+      type: object
+      properties:
+        id: { type: string }
+        orderId: { type: string }
+        amount: { type: number }
+        refunded: { type: number }
+        currency: { type: string }
+        status: { type: string, enum: [captured, declined, refunded, partially-refunded] }
+        createdAt: { type: string, format: date-time }

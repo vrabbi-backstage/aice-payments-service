@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.terraform/
+*.tfstate*
+.env
+.aice/hooks.log
+.aice/state.json

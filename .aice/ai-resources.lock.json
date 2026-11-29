@@ -1,0 +1,137 @@
+{
+  "resources": {
+    "airesource:default/shopflow-platform-context": {
+      "name": "shopflow-platform-context",
+      "type": "skill",
+      "version": "03be907ba98c",
+      "installPath": ".claude/skills/shopflow-platform-context",
+      "matchedOn": [
+        "baseline"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    "airesource:default/shopflow-security-baseline": {
+      "name": "shopflow-security-baseline",
+      "type": "rule",
+      "version": "fd50fe39dd1b",
+      "installPath": ".claude/rules/shopflow-security-baseline",
+      "matchedOn": [
+        "baseline"
+      ],
+      "files": [
+        "shopflow-security-baseline.md"
+      ]
+    },
+    "airesource:default/shopflow-harness-hooks": {
+      "name": "shopflow-harness-hooks",
+      "type": "hook",
+      "version": "7f4fc04d95a8",
+      "installPath": ".claude/hooks",
+      "matchedOn": [
+        "baseline"
+      ],
+      "files": [
+        "api-change-guard.mjs",
+        "catalog-sync.mjs",
+        "lib/aice.mjs",
+        "lib/facts.mjs",
+        "lib/openapi-diff.mjs",
+        "lib/sync.mjs",
+        "lib/yaml.mjs",
+        "policy-gate.mjs",
+        "reuse-before-build.mjs",
+        "session-start.mjs"
+      ]
+    },
+    "airesource:default/aws-tagging-policy": {
+      "name": "aws-tagging-policy",
+      "type": "rule",
+      "version": "fe29d13cb40a",
+      "installPath": ".claude/rules/aws-tagging-policy",
+      "matchedOn": [
+        "aws",
+        "terraform"
+      ],
+      "files": [
+        "aws-tagging-policy.md"
+      ]
+    },
+    "airesource:default/integrate-with-platform-api": {
+      "name": "integrate-with-platform-api",
+      "type": "skill",
+      "version": "1e4fdd9ff3b8",
+      "installPath": ".claude/skills/integrate-with-platform-api",
+      "matchedOn": [
+        "typescript",
+        "node"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    "airesource:default/new-service-golden-path": {
+      "name": "new-service-golden-path",
+      "type": "skill",
+      "version": "80104b5f3a6a",
+      "installPath": ".claude/skills/new-service-golden-path",
+      "matchedOn": [
+        "baseline"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    "airesource:default/aws-lambda-node": {
+      "name": "aws-lambda-node",
+      "type": "skill",
+      "version": "23a62330570f",
+      "installPath": ".claude/skills/aws-lambda-node",
+      "matchedOn": [
+        "aws-lambda"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    "airesource:default/api-change-management": {
+      "name": "api-change-management",
+      "type": "skill",
+      "version": "a94ccbfff4fb",
+      "installPath": ".claude/skills/api-change-management",
+      "matchedOn": [
+        "openapi"
+      ],
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    "airesource:default/api-contract-first": {
+      "name": "api-contract-first",
+      "type": "rule",
+      "version": "5572b79da9a3",
+      "installPath": ".claude/rules/api-contract-first",
+      "matchedOn": [
+        "openapi"
+      ],
+      "files": [
+        "api-contract-first.md"
+      ]
+    }
+  },
+  "syncedAt": "2026-11-29T08:06:20.144Z",
+  "facts": [
+    "aws",
+    "aws-lambda",
+    "backstage",
+    "github-actions",
+    "javascript",
+    "node",
+    "openapi",
+    "pci",
+    "service",
+    "terraform",
+    "typescript"
+  ]
+}

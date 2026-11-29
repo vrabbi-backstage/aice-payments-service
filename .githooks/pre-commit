@@ -1,0 +1,4 @@
+#!/bin/sh
+# Same policy gate Claude Code runs before `git commit`, for humans.
+# Enable with: git config core.hooksPath .githooks
+exec node "$(git rev-parse --show-toplevel)/.claude/hooks/policy-gate.mjs" --git
